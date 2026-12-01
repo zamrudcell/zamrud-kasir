@@ -1,5 +1,6 @@
-name: Render video stickman Cabang 2
-on: workflow_dispatch
+name: Render video Cabang 2
+on:
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -8,14 +9,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install playwright numpy scipy && python -m playwright install --with-deps chromium
+      - run: pip install playwright numpy && python -m playwright install --with-deps chromium
       - run: |
           cd video-cabang2
-          python3 _render.py sfx > /tmp/sfx.json
-          python3 _suara.py /tmp/sfx.json ../assets/musik.mp3 /tmp/suara.wav
-          ffmpeg -y -i /tmp/suara.wav -b:a 192k suara.mp3
           python3 _render.py video /tmp/v.mp4
-          ffmpeg -y -i /tmp/v.mp4 -i /tmp/suara.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart ZAMRUD_Cabang2_Stickman.mp4
+          ffmpeg -y -i /tmp/v.mp4 -i suara.mp3 -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart ZAMRUD_KASIR_Cabang2_Stickman.mp4
       - run: |
-          git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add video-cabang2; git commit -m "Render ulang video Cabang 2" || exit 0; git push
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add video-cabang2/ZAMRUD_KASIR_Cabang2_Stickman.mp4
+          git commit -m "Render ulang video Cabang 2" || exit 0
+          git push
